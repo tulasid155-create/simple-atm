@@ -1,0 +1,35 @@
+balance = 0
+transaction = []
+while True:
+  print("1.Deposit")
+  print("2.withdraaw")
+  print("3.Check Balance")
+  print("4.View Transactions")
+  print("5.Exit")
+
+  choice = int(input("Enter your choice: "))
+
+  if choice == 1:
+    amount = float(input("Enter the amount to deposit: "))
+    balance = balance + amount
+    transaction.append("Deposit: " +str(amount)) #str(amount)
+    print("Amount Deposited")
+  elif choice == 2:
+    amount = float(input("Enter the amount to withdraw:"))
+    if balance >= amount:
+      balance = balance - amount
+      transaction.append("withdrawn: " + str(amount))
+      print("Amount withdrawn")
+    else:
+      print("Insufficient Balance")
+  elif choice == 3:
+    print("Current Balance:",balance)
+  elif choice == 4:
+    print("transaction history:")
+    for t in transaction:
+      print(t)
+  elif choice == 5:
+    print("thank you for visiting")
+    break
+else:
+  print("invalid choice")
